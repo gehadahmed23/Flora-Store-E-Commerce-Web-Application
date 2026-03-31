@@ -1,0 +1,39 @@
+.contact-section {
+  background-color: #faf9fb;
+  min-height: 80vh;
+}
+
+.contact-card {
+  transition: transform 0.3s ease, shadow 0.3s ease;
+  border-bottom: 4px solid transparent !important;
+}
+
+.contact-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+  border-bottom: 4px solid #4a3457 !important;
+}
+
+.icon-box {
+  max-width: 70px;
+  max-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: white;
+  color: #4a3457;
+}
+
+.active-card {
+  background: linear-gradient(145deg, #ffffff, #f3f0f5);
+}
+
+.social-icon {
+  transition: 0.3s;
+}
+
+.social-icon:hover {
+  transform: scale(1.2);
+  filter: brightness(1.2);
+}

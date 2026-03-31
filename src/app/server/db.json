@@ -1,0 +1,99 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Calla Lily",
+      "quantity": 0,
+      "price": 15.99,
+      "image": "images/1.webp",
+      "dateOfCreation": "2025-03-22",
+      "categoryId": 3,
+      "creditCardNumber": "1234567812345678"
+    },
+    {
+      "id": "2",
+      "name": "Green Chrysanthemum",
+      "quantity": 0,
+      "price": 12.5,
+      "image": "images/2.webp",
+      "dateOfCreation": "2026-03-31",
+      "categoryId": 3,
+      "creditCardNumber": "9876543298765432"
+    },
+    {
+      "id": "3",
+      "name": "White Camellia",
+      "quantity": 0,
+      "price": 8.99,
+      "image": "images/3.webp",
+      "dateOfCreation": "2025-06-25",
+      "categoryId": 2,
+      "creditCardNumber": "1111222233334444"
+    },
+    {
+      "id": "4",
+      "name": "Gerbera Daisy",
+      "quantity": 7,
+      "price": 20,
+      "image": "images/4.webp",
+      "dateOfCreation": "2025-03-05",
+      "categoryId": 1,
+      "creditCardNumber": "5555666677778888"
+    },
+    {
+      "id": "5",
+      "name": "Pink Peony",
+      "quantity": 4,
+      "price": 18.75,
+      "image": "images/5.webp",
+      "dateOfCreation": "2025-05-28",
+      "categoryId": 3,
+      "creditCardNumber": "1212343456567878"
+    },
+    {
+      "id": "6",
+      "name": "Lavender",
+      "quantity": 2,
+      "price": 25,
+      "image": "images/6.webp",
+      "dateOfCreation": "2025-03-15",
+      "categoryId": 1,
+      "creditCardNumber": "9090808070706060"
+    },
+    {
+      "id": "7",
+      "name": "Tulip",
+      "quantity": 20,
+      "price": 5.5,
+      "image": "images/7.webp",
+      "dateOfCreation": "2025-05-20",
+      "categoryId": 1,
+      "creditCardNumber": "1020304050607080"
+    },
+    {
+      "id": "8",
+      "name": "Dahlia",
+      "quantity": 5,
+      "price": 14.25,
+      "image": "images/8.webp",
+      "dateOfCreation": "2025-01-29",
+      "categoryId": 2,
+      "creditCardNumber": "4444333322221111"
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "name": "Natural Flowers"
+    },
+    {
+      "id": "2",
+      "name": "White Flowers"
+    },
+    {
+      "id": "3",
+      "name": "Green Flowers"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

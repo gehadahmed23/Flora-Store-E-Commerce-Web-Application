@@ -1,0 +1,75 @@
+<!-- @if(product){
+<div class="details">
+  <div class="card-text my-3 p-2 border rounded bg-light shadow-sm">
+    <h6 class="small fw-bold">Price: {{product.price | currency : 'EGP'}}</h6>
+    <p class="small mb-1">Qty: {{product.quantity}}</p>
+    <p class="small mb-2 text-muted" style="font-size: 0.7rem;">
+      Added: {{product.dateOfCreation | date : 'mediumDate'}}
+    </p>
+    <button class="btn btn-danger btn-sm py-1" (click)="onClose()" style="font-size: 0.8rem; font-weight: bold;">
+      Close Details
+    </button>
+  </div>
+  <div class="card-footer shadow-sm">Credit Card Num : {{product.creditCardNumber!| hideCreditCart}}</div>
+</div>
+
+} -->
+<div class="bg-img pb-3">
+  @if(product){
+  <div class="container">
+
+    <button class="btn btn-dark my-3" routerLink="/product"> ← Back </button>
+
+    <div class="card shadow-sm mx-auto" style="max-width: 500px;">
+
+      <div class="position-relative">
+        <img [src]="product.image" class="card-img-top" alt="flower" style="height: 400px; object-fit: cover;">
+        <span class="badge position-absolute top-0 end-0 m-3 py-2 px-3 fs-6"
+          style="background-color: rgba(74, 52, 87, 0.8); backdrop-filter: blur(4px);">
+          {{product.price | currency:'EGP'}}
+        </span>
+      </div>
+
+      <div class="card-body text-center">
+        <h3 class="card-title fw-bold" style="color: #4a3457;">{{product.name}}</h3>
+        <hr>
+        <div class="my-3">
+          @switch (product.quantity) {
+          @case (0) {
+          <p class="text-danger"><strong>Out of stock</strong></p>
+          }
+          @case (1) {
+          <p class="text-warning"><strong>Last one item!</strong></p>
+          }
+          @case (2) {
+          <p class="text-warning"><strong>Last two items!</strong></p>
+          }
+          @default {
+          <p class="text-success"><strong>In stock</strong> ({{product.quantity}})</p>
+          }
+          }
+        </div>
+        <p class="text-muted small"><i class="bi bi-calendar-check"></i> {{product.dateOfCreation | date:'mediumDate'}}
+        </p>
+
+        <button class="btn btn-add-to-cart w-100 py-2 fs-5" (click)="DecreaseQuantity()">
+          Add to Cart 🛒
+        </button>
+
+        <div class="mt-4 p-2 rounded-3" style="background-color: #f8f4fb;">
+          <small class="text-muted" style="font-size: 0.75rem;">
+            Secured Payment: {{product.creditCardNumber! | hideCreditCart}}
+          </small>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+  }
+  @else {
+  <div class="text-center" style="min-height: 83.4vh; display: flex; align-items: center; justify-content: center;">
+    <div class="spinner-border text-light">Product Not Found</div>
+  </div>
+  }
+</div>

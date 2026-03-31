@@ -1,0 +1,38 @@
+<div class="card text-center" appProductCard>
+  <img [src]="item.image" class="card-img-top" alt="Image Not Found">
+  <div class="card-body">
+    <h5 class="card-header">{{item.name}}</h5>
+    @if(isDetailsVisible){
+    <app-product-details-card [product]="item" (closeNotify)="handleClose()"></app-product-details-card>
+    }
+
+    <div class="d-flex flex-column d-xxl-flex flex-xxl-row gap-2 mt-3">
+      <!-- <button class="btn btn-primary flex-grow-1" (click)="viewDetails()">
+        Show Details
+      </button> -->
+      <button [routerLink]="['/product', item.id]" class="btn btn-primary flex-grow-1">
+        Show Details
+      </button>
+      <button class="btn btn-primary flex-grow-1" (click)="DecreaseQuantity(item.id)" [disabled]="!IsAvailable(item)">
+        Add to Cart
+      </button>
+    </div>
+    <div class="my-3">
+      @switch (item.quantity) {
+      @case (0) {
+      <p class="text-danger">Out of stock</p>
+      }
+      @case (1) {
+      <p class="text-info ">Last one item!</p>
+      }
+      @case (2) {
+      <p class="text-info ">Last two items!</p>
+      }
+      @default {
+      <p class="text-success">In stock ({{item.quantity}})</p>
+      }
+      }
+    </div>
+
+  </div>
+</div>

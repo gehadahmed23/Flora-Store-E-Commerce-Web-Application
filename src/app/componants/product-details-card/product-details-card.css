@@ -1,0 +1,35 @@
+.card {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.custom-back-btn {
+  color: #4a3457;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.custom-back-btn:hover {
+  color: #dec4f2;
+}
+
+.btn-add-to-cart {
+  background-color: #4a3457;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(74, 52, 87, 0.2);
+}
+
+.btn-add-to-cart:hover {
+  background-color: #dec4f2;
+  color: #4a3457;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 52, 87, 0.3);
+}
+
+.btn-add-to-cart:active {
+  transform: translateY(0);
+}
