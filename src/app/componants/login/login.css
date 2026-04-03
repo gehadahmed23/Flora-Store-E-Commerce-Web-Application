@@ -1,0 +1,60 @@
+.bg-img {
+  min-height: 83vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    url('/images/Home-Image.svg') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+}
+
+.btn-flora {
+  background-color: #dec4f2 !important;
+  color: #4a3457 !important;
+  border: none !important;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn-flora:hover {
+  background-color: #4a3457 !important;
+  color: #dec4f2 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-flora:disabled {
+  background-color: #e2d5eb !important;
+  color: #7c539d !important;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.text-flora {
+  color: #4a3457 !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.text-flora:hover {
+  text-decoration: underline;
+}
+
+.demo-credentials-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #4a3457;
+  opacity: 0.8;
+  background: rgba(222, 196, 242, 0.2);
+  padding: 5px;
+  border-radius: 8px;
+  border: 1px dashed #dec4f2;
+}
+
+.demo-credentials-text strong {
+  margin-right: 3px;
+  color: #4a3457;
+}

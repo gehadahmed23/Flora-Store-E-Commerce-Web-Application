@@ -1,0 +1,73 @@
+<form [formGroup]="productForm" (ngSubmit)="submitProduct()">
+
+  <div class="mb-3">
+    <label class="form-label fw-bold">Product Name</label>
+    <input type="text" formControlName="name" class="form-control" [class.is-invalid]="name?.invalid && name?.touched"
+      placeholder="e.g. Red Rose">
+
+    @if (name?.invalid && name?.touched) {
+    <div class="text-danger small mt-1">
+      @if (name?.errors?.['required']) { Name is required. }
+      @if (name?.errors?.['minlength']) { Name must be at least 3 characters. }
+    </div>
+    }
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label fw-bold">Price (EGP)</label>
+      <input type="number" formControlName="price" class="form-control"
+        [class.is-invalid]="price?.invalid && price?.touched">
+      @if (price?.invalid && price?.touched) {
+      <div class="text-danger small mt-1">
+        @if (price?.errors?.['required']) { Price is required. }
+        @if (price?.errors?.['min']) { Price must be greater than 0. }
+      </div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label class="form-label fw-bold">Quantity</label>
+      <input type="number" formControlName="quantity" class="form-control"
+        [class.is-invalid]="quantity?.invalid && quantity?.touched">
+      @if (quantity?.invalid && quantity?.touched) {
+      <div class="text-danger small mt-1">
+        @if (quantity?.errors?.['required']) { Quantity is required. }
+        @if (quantity?.errors?.['min']) { Minimum quantity is 1. }
+      </div>
+      }
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-bold">Category</label>
+    <select formControlName="categoryId" class="form-select"
+      [class.is-invalid]="categoryId?.invalid && categoryId?.touched">
+      <option value="">Select Category</option>
+      <option [ngValue]="1">Natural Flowers</option>
+      <option [ngValue]="2">White Flowers</option>
+      <option [ngValue]="3">Green Flowers</option>
+    </select>
+    @if (categoryId?.invalid && categoryId?.touched) {
+    <div class="text-danger small mt-1">Please select a category.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-bold">Image Path</label>
+    <input type="text" formControlName="image" class="form-control"
+      [class.is-invalid]="image?.invalid && image?.touched">
+    @if (image?.invalid && image?.touched) {
+    <div class="text-danger small mt-1">Image path is required.</div>
+    }
+  </div>
+
+  <div class="d-flex gap-2">
+    <button type="submit" [disabled]="productForm.invalid" class="btn btn-info text-white flex-grow-1">
+      Save Product
+    </button>
+    <button type="button" (click)="productForm.reset()" class="btn btn-outline-secondary">
+      Reset
+    </button>
+  </div>
+</form>

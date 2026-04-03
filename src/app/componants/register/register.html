@@ -1,0 +1,72 @@
+<div class="bg-img py-3">
+  <div class="container">
+    <div class="card p-4 shadow-sm mx-auto" style="max-width: 450px; border-radius: 15px;">
+      <h3 class="text-center text-flora mb-4">Create New Account</h3>
+      <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text" formControlName="userName" class="form-control"
+            [class.is-invalid]="registerForm.get('userName')?.invalid && registerForm.get('userName')?.touched">
+          @if (registerForm.get('userName')?.invalid && registerForm.get('userName')?.touched) {
+          <div class="text-danger small mt-1">
+            @if (registerForm.get('userName')?.errors?.['required']) { Full Name is required. }
+            @if (registerForm.get('userName')?.errors?.['minlength']) { Full Name must be at least 3 characters. }
+          </div>
+          }
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" formControlName="email" class="form-control"
+            [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+          @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+          <div class="text-danger small mt-1">
+            @if (registerForm.get('email')?.errors?.['required']) { Email is required. }
+            @if (registerForm.get('email')?.errors?.['email']) { Please enter a valid email. }
+          </div>
+          }
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" formControlName="password" class="form-control"
+            [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+          @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+          <div class="text-danger small mt-1">
+            @if (registerForm.get('password')?.errors?.['required']) { Password is required. }
+            @if (registerForm.get('password')?.errors?.['minlength']) { Password must be at least 6 characters. }
+          </div>
+          }
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Confirm Password</label>
+          <input type="password" formControlName="confirmPassword" class="form-control"
+            [class.is-invalid]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
+          @if(registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched) {
+          <div class="text-danger small mt-1">Passwords do not match.</div>
+          }
+          @if (registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched) {
+          <div class="text-danger small mt-1">
+            @if (registerForm.get('confirmPassword')?.errors?.['required']) { Confirm Password is required. }
+          </div>
+          }
+        </div>
+        <div class="mb-3">
+          <label class="form-label">National ID</label>
+          <input type="text" formControlName="nationalId" class="form-control"
+            [class.is-invalid]="registerForm.get('nationalId')?.invalid && registerForm.get('nationalId')?.touched">
+          @if (registerForm.get('nationalId')?.invalid && registerForm.get('nationalId')?.touched) {
+          <div class="text-danger small mt-1">
+            @if (registerForm.get('nationalId')?.errors?.['required']) { National ID is required. }
+            @else if(nationalId?.errors?.['invalidNationalId']) { National ID must be 14 digits. }
+          </div>
+          }
+        </div>
+        <button [disabled]="registerForm.invalid" class="btn btn-flora w-100 py-2">Register Now</button>
+        <div class="mt-4 p-2 bg-light rounded text-center small">
+          <p class="text-muted mt-3">Already have an account? <a routerLink="/login" class="text-flora">Login</a>
+          </p>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

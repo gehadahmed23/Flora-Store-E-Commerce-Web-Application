@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RegisterReactive } from './register-reactive';
+import { Register } from './register';
 
-describe('RegisterReactive', () => {
-  let component: RegisterReactive;
-  let fixture: ComponentFixture<RegisterReactive>;
+describe('Register', () => {
+  let component: Register;
+  let fixture: ComponentFixture<Register>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RegisterReactive]
+      imports: [Register]
     })
-    .compileComponents();
+      .compileComponents();
 
-    fixture = TestBed.createComponent(RegisterReactive);
+    fixture = TestBed.createComponent(Register);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

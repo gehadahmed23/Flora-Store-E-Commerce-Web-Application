@@ -8,9 +8,11 @@ import { ProductCard } from '../../directive/product-card';
 import { ProductsCard } from '../product-card/product-card';
 import { ProductSearch } from '../product-search/product-search';
 import { ProductService } from '../../services/product-servece';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth-service';
 @Component({
   selector: 'app-product',
-  imports: [FormsModule, CommonModule, ProductCard, ProductsCard, ProductSearch],
+  imports: [FormsModule, CommonModule, ProductCard, ProductsCard, ProductSearch, RouterLink],
   templateUrl: './product.html',
   styleUrls: [
     './product.css',
@@ -20,22 +22,42 @@ import { ProductService } from '../../services/product-servece';
 export class Product implements OnInit {
   currentTerm: string = '';
   currentCatId: number = 0;
-
+  isLoading: boolean = false;
+  errorMessage: string = '';
   product: IProduct[] = [];
 
-  constructor(public productService: ProductService) {
+  constructor(public productService: ProductService, public authService: AuthService) {
     // this.product = this.productService.getProducts();
   }
+  // ngOnInit(): void {
+  //   this.productService.getProducts().subscribe({
+  //     next: (data) => {
+  //       this.product = data;
+  //     },
+  //     error: (err) => {
+  //       alert('Failed to load products. Please try again later.');
+  //       console.error('Error fetching products:', err);
+  //     }
+  //   })
+  // }
+
   ngOnInit(): void {
+    this.loadProducts();
+  }
+
+  loadProducts() {
+    this.isLoading = true;
+
     this.productService.getProducts().subscribe({
       next: (data) => {
         this.product = data;
+        this.isLoading = false;
       },
       error: (err) => {
-        alert('Failed to load products. Please try again later.');
-        console.error('Error fetching products:', err);
+        this.errorMessage = "Failed to load products. Please try again later.";
+        this.isLoading = false;
       }
-    })
+    });
   }
 
   handleFilter(results: { term: string, catId: number }) {
@@ -61,8 +83,13 @@ export class Product implements OnInit {
   get filteredProducts(): IProduct[] {
     return this.product;
   }
-  //// Get Property for Filtered Products
+  handleEdit(id: string) {
+    this.updateDisplay();
+  }
 
+  handleDelete(id: string) {
+    this.updateDisplay();
+  }
 
 }
 // get filteredProducts(): IProduct[] {

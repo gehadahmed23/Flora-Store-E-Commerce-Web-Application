@@ -5,6 +5,8 @@ import { CommonModule } from '@angular/common';
 import { HideCreditCartPipe } from '../../Pipes/hide-credit-cart-pipe';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductService } from '../../services/product-servece';
+import { ToastrService } from 'ngx-toastr';
+import { CartService } from '../../services/cart-service';
 
 @Component({
   selector: 'app-product-details-card',
@@ -18,7 +20,7 @@ import { ProductService } from '../../services/product-servece';
 export class ProductDetailsCard implements OnInit {
   @Input() product!: IProduct;
   @Output() closeNotify = new EventEmitter<void>();
-  id: number = 0;
+  id: string = '';
 
   onClose() {
     this.closeNotify.emit();
@@ -26,7 +28,9 @@ export class ProductDetailsCard implements OnInit {
 
   constructor(
     private activateRoute: ActivatedRoute,
-    private productService: ProductService
+    private productService: ProductService,
+    private cart: CartService,
+    private toast: ToastrService
   ) {
 
     // this.activateRoute.paramMap.subscribe((paramMap) => {
@@ -37,7 +41,7 @@ export class ProductDetailsCard implements OnInit {
     // this.product = this.productService.getProductById(this.id);
   }
   ngOnInit(): void {
-    this.id = Number(this.activateRoute.snapshot.paramMap.get('id'));
+    this.id = this.activateRoute.snapshot.paramMap.get('id') || '';
     this.productService.getProductById(this.id).subscribe({
       next: (data) => {
         this.product = data;
@@ -49,8 +53,28 @@ export class ProductDetailsCard implements OnInit {
     });
   }
 
-  DecreaseQuantity(): void {
-    this.productService.DecreaseProductQuantity(this.id).subscribe({
+  addToCart() {
+    const cartId = this.cart.cartId;
+    if (cartId) {
+      this.cart.updateCartItem(cartId, this.product).subscribe({
+        next: (updatedCart) => {
+          if (updatedCart) {
+            this.toast.success('Added to cart!', 'Success', { timeOut: 2000 });
+          } else {
+            this.toast.error('Something went wrong', 'Error', { timeOut: 2000 });
+          }
+        },
+        error: () => {
+          this.toast.error('Failed to add product to cart. Please try again later.', 'Error', { timeOut: 2000 });
+        }
+      });
+    } else {
+      this.toast.error('Please try again later.', 'Error', { timeOut: 2000 });
+    }
+  }
+
+  DecreaseQuantity(id: string): void {
+    this.productService.DecreaseProductQuantity(id).subscribe({
       next: (data) => {
         this.product = data;
       },

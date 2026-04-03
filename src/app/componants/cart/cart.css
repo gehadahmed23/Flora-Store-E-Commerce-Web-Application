@@ -1,0 +1,22 @@
+.btn-flora {
+  background-color: #dec4f2 !important;
+  color: #4a3457 !important;
+  font-weight: bold;
+  border-radius: 50px;
+}
+
+.text-flora {
+  color: #4a3457 !important;
+}
+
+.bg-img {
+  background-color: #fcfaff;
+}
+
+.btn-link {
+  text-decoration: none;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,43 @@
+.profile-header {
+  background: linear-gradient(135deg, #f8f1ff 0%, #dec4f2 100%);
+  border-bottom: 1px solid #eee;
+}
+
+.profile-img-container {
+  width: 130px;
+  height: 130px;
+  border: 5px solid white;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: white;
+}
+
+.profile-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.text-flora {
+  color: #4a3457 !important;
+  font-weight: 700;
+}
+
+.bg-flora-light {
+  background-color: #e2d5eb !important;
+}
+
+.badge {
+  padding: 8px 15px;
+  font-size: 0.8rem;
+  border-radius: 50px;
+}
+
+.card-body .row {
+  padding: 10px 0;
+  border-bottom: 1px solid #f9f9f9;
+}
+
+.card-body .row:last-of-type {
+  border-bottom: none;
+}

@@ -1,7 +1,7 @@
 import { ICategory } from "./icategory";
 
 export interface IProduct {
-  id: number;
+  id: string;
   name: string;
   quantity: number;
   price: number;

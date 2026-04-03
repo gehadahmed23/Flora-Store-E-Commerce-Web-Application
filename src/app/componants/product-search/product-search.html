@@ -3,7 +3,8 @@
     <input type="text" name="" id="" [(ngModel)]="searchTerm" (ngModelChange)="filter()"
       placeholder="Enter Product Name...">
   </div>
-  <div class="col-12 col-md-6 my-3 text-center">
+  <div class="col-md-1"></div>
+  <div class="col-12 col-md-3 my-3 text-center">
     <select class="form-select" [(ngModel)]="searchCategoryId" (ngModelChange)="filter()">
       <option [ngValue]="0">All Categories</option>
       @for (cat of category; track cat.id) {

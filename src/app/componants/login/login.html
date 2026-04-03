@@ -1,0 +1,40 @@
+<div class="bg-img">
+  <div class="container">
+    <div class="card p-4 shadow-sm mx-auto  d-flex justify-content-center align-items-center"
+      style="max-width: 400px; border-radius: 15px;">
+      <h3 class="text-center text-flora mb-4">Welcome Back!</h3>
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+        <div class="mb-3">
+          <label class="form-label">Email Address</label>
+          <input type="email" formControlName="email" class="form-control">
+          @if(email?.invalid && email?.touched) {
+          <div class="text-danger small mt-1">
+            @if(email?.errors?.['required']) { Email is required. }
+            @if(email?.errors?.['email']) { Please enter a valid email. }
+          </div>
+          }
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" formControlName="password" class="form-control">
+          @if(password?.invalid && password?.touched) {
+          <div class="text-danger small mt-1">
+            @if(password?.errors?.['required']) { Password is required. }
+            @if(password?.errors?.['minlength']) { Password must be at least 6 characters. }
+          </div>
+          }
+        </div>
+        <button [disabled]="loginForm.invalid" class="btn btn-flora w-100 py-2">Login</button>
+        <div class="demo-credentials-text mt-3">
+          <span><strong>Demo:</strong> admin@flower.com</span>
+          <span class="mx-2">|</span>
+          <span><strong>Pass:</strong> 123456</span>
+        </div>
+        <div class="mt-4 p-2 bg-light rounded text-center small">
+          <p class="mb-1 text-muted">If You Do Not Have An Account: <a routerLink="/register"
+              class="text-flora">Register Now</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

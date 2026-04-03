@@ -1,4 +1,16 @@
 <div class="card text-center" appProductCard>
+  @if(authService.IsLoggedIn() && authService.isAdmin()) {
+  <div class="product-actions">
+    <button class="action-btn" (click)="onEdit(item.id)" title="Edit Product">
+      <i class="bi bi-pencil-square fs-6"></i>
+    </button>
+
+    <button class="action-btn delete-btn" (click)="onDelete(item.id)" title="Delete Product">
+      <i class="bi bi-trash3 fs-6"></i>
+    </button>
+  </div>
+  }
+
   <img [src]="item.image" class="card-img-top" alt="Image Not Found">
   <div class="card-body">
     <h5 class="card-header">{{item.name}}</h5>
@@ -13,7 +25,10 @@
       <button [routerLink]="['/product', item.id]" class="btn btn-primary flex-grow-1">
         Show Details
       </button>
-      <button class="btn btn-primary flex-grow-1" (click)="DecreaseQuantity(item.id)" [disabled]="!IsAvailable(item)">
+      <!-- <button class="btn btn-primary flex-grow-1" (click)="DecreaseQuantity(item.id)" [disabled]="!IsAvailable(item)">
+        Add to Cart
+      </button> -->
+      <button class="btn btn-primary flex-grow-1" (click)="addToCart()" [disabled]="!IsAvailable(item)">
         Add to Cart
       </button>
     </div>

@@ -15,8 +15,126 @@
   border-bottom: 2px solid #dec4f2;
 }
 
-.store-owner-text {
-  color: #e2d5eb;
-  font-style: italic;
+/*
+@media (min-width: 768px) {
+
+  .navbar-collapse {
+    position: relative;
+  }
+
+  .navbar-nav.mx-auto {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-65%);
+    display: flex;
+    white-space: nowrap;
+  }
+
+  .d-flex.justify-content-end {
+    width: 100%;
+  }
+} */
+
+@media (min-width: 500px) {
+
+  .navbar-collapse {
+    position: relative;
+  }
+
+  .navbar-nav.mx-auto {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-98%);
+    display: flex;
+    white-space: nowrap;
+  }
+
+  .d-flex.justify-content-end {
+    width: 100%;
+  }
+}
+
+.clean-user-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #e2d5eb !important;
+  padding: 0 10px;
+}
+
+.welcome-text {
   font-size: 0.9rem;
+  color: rgba(226, 213, 235, 0.7);
+  font-style: italic;
+}
+
+.user-name-text {
+  font-weight: 600;
+  color: #dec4f2;
+}
+
+.admin-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #ff4d4d;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.tight-dropdown {
+  background-color: #4a3457 !important;
+  border: 1px solid rgba(222, 196, 242, 0.2) !important;
+  min-width: 150px;
+  padding: 5px 0;
+}
+
+.tight-dropdown .dropdown-item {
+  color: #e2d5eb !important;
+  font-size: 0.85rem;
+  padding: 5px 15px !important;
+}
+
+.tight-dropdown .dropdown-item:hover {
+  background-color: rgba(222, 196, 242, 0.1) !important;
+  color: #fff !important;
+}
+
+.auth-link {
+  color: #e2d5eb !important;
+  font-size: 0.9rem;
+  padding: 5px 10px !important;
+}
+
+.highlight {
+  border: 1px solid #dec4f2 !important;
+  border-radius: 20px;
+  padding: 4px 15px !important;
+}
+
+.dropdown-toggle::after {
+  vertical-align: middle !important;
+  margin-left: 10px;
+}
+
+.cart-icon-wrapper {
+  transition: transform 0.2s ease;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.cart-icon-wrapper:hover {
+  transform: scale(1.1);
+}
+
+.bg-flora-badge {
+  background-color: #dec4f2 !important;
+  color: #4a3457 !important;
+  font-size: 0.65rem;
+  padding: 0.35em 0.6em;
+  border: 1px solid #4a3457;
+}
+
+.bi-cart3 {
+  color: #e2d5eb !important;
 }

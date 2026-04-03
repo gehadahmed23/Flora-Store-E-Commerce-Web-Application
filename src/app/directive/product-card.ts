@@ -14,6 +14,7 @@ export class ProductCard implements OnInit {
     this.el.nativeElement.style.boxShadow = '0 8px 16px rgba(0,0,0,0.2)';
     this.el.nativeElement.style.marginBottom = '20px';
     this.el.nativeElement.style.transition = 'all 0.3s ease';
+    this.el.nativeElement.style.position = 'relative';
   }
 
   @HostListener('mouseenter') onMouseEnter() {
